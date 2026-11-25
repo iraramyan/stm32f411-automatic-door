@@ -9,5 +9,5 @@
 #define TIM2_ARR ((volatile unsigned int *)0x4000002C)
 #define TIM2_PSC ((volatile unsigned int *)0x40000028)
 #define TIM2_EGR ((volatile unsigned int *)0x40000014)
-
+#define TIM2_CNT ((volatile unsigned int *)0x40000024)
 #endif
