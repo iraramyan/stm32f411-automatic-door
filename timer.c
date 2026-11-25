@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 void timer_init(void) {
-
 	// enable TIM2 clock
 	*RCC_APBENR |= 1U;
 
@@ -13,7 +12,6 @@ void timer_init(void) {
 	*TIM2_ARR = 0xFFFFFFFF;
 	// generate an event
 	*TIM2_EGR |= 1U;
-
 }
 
 // delay microsecond
