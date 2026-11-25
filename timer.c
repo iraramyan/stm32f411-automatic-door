@@ -40,12 +40,12 @@ void tim5_init(void) {
 
 void open_door(void) {
 	// set CCR1 to 2000
-        *TIM5_CCR1 = 2000;
+        *TIM5_CCR1 = 2500;
 }
 
 void close_door(void) {
 	// set CCR1 to 1000
-	*TIM5_CCR1 = 1000;
+	*TIM5_CCR1 = 500;
 }
 
 // delay microsecond

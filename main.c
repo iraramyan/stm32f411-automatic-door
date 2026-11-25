@@ -48,8 +48,10 @@ int main(void) {
 		beep();
 		beep();
 		open_door();
+		delay_mus(4000000);
 		// wait until it's away again
 		while (measure_distance() < 14) {}
+		delay_mus(400000);
 		close_door();
 	}
 }
