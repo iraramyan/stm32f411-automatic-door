@@ -2,9 +2,12 @@
 #include "timer.h"
 #include "gpio.h"
 #include <stdint.h>
+#define NO_ECHO 0xFFFFFFFF
 
 // measure distance in cm
 uint32_t measure_distance(void) {
+	// wait before measurement
+	delay_mus(60000);
 	// send Trig HIGH
 	*GPIOA_ODR |= 1U;
 	// wait 10 microseconds
@@ -12,11 +15,16 @@ uint32_t measure_distance(void) {
 	// stop sending Trig
 	*GPIOA_ODR &= ~1U;
 	// wait until Echo is HIGH
-	while (!(*GPIOA_IDR & (1U << 1))) {}
+	uint32_t t0 = *TIM2_CNT;
+	while (!(*GPIOA_IDR & (1U << 1))) {
+		if (*TIM2_CNT - t0 > 30000) return NO_ECHO;
+	}
 	// start measuring time
 	uint32_t start = *TIM2_CNT;
 	// wait for Echo to become LOW
-	while (*GPIOA_IDR & (1U << 1)) {}
+	while (*GPIOA_IDR & (1U << 1)) {
+		if (*TIM2_CNT - start > 30000) return NO_ECHO;
+	}
 	// read the time it took (microseconds)
 	uint32_t t = *TIM2_CNT - start;
 	// calculate the distance with the speed of sound
@@ -27,16 +35,16 @@ uint32_t measure_distance(void) {
 int main(void) {
 	// initialize GPIOA
 	gpio_init();
-	// initialize TIM2
+	// initialize TIM2+
 	timer_init();
 
 	while (1) {
-		// measure distance all the time
-		uint32_t d = measure_distance();
 		// wait until close object detected
-		while (d >= 14) {}
+		while (measure_distance() >= 14) {}
 		beep();
 		beep();
 		beep();
+		// wait until it's away again
+		while (measure_distance() < 14) {}
 	}
 }

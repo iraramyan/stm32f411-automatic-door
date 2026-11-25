@@ -1,4 +1,5 @@
 #ifndef REGISTERS_H
+#define REGISTERS_H
 
 #define RCC_AHB1ENR ((volatile unsigned int *)0x40023830)
 #define RCC_APB1ENR ((volatile unsigned int *)0x40023840)
