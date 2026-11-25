@@ -9,11 +9,11 @@ uint32_t measure_distance(void) {
 	// wait before measurement
 	delay_mus(60000);
 	// send Trig HIGH
-	*GPIOA_ODR |= 1U;
+	*GPIOA_ODR |= (1U << 5);
 	// wait 10 microseconds
 	delay_mus(10);
 	// stop sending Trig
-	*GPIOA_ODR &= ~1U;
+	*GPIOA_ODR &= ~(1U << 5);
 	// wait until Echo is HIGH
 	uint32_t t0 = *TIM2_CNT;
 	while (!(*GPIOA_IDR & (1U << 1))) {
@@ -35,8 +35,10 @@ uint32_t measure_distance(void) {
 int main(void) {
 	// initialize GPIOA
 	gpio_init();
-	// initialize TIM2+
-	timer_init();
+	// initialize TIM2
+	tim2_init();
+	// initialize TIM5
+	tim5_init();
 
 	while (1) {
 		// wait until close object detected
@@ -44,7 +46,10 @@ int main(void) {
 		beep();
 		beep();
 		beep();
+		beep();
+		open_door();
 		// wait until it's away again
 		while (measure_distance() < 14) {}
+		close_door();
 	}
 }
