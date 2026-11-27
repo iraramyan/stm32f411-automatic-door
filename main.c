@@ -42,7 +42,7 @@ int main(void) {
 
 	while (1) {
 		// wait until close object detected
-		while (measure_distance() >= 14) {}
+		while (measure_distance() >= 12) {}
 		beep();
 		beep();
 		beep();
@@ -50,7 +50,7 @@ int main(void) {
 		open_door();
 		delay_mus(4000000);
 		// wait until it's away again
-		while (measure_distance() < 14) {}
+		while (measure_distance() < 12) {}
 		delay_mus(400000);
 		close_door();
 	}

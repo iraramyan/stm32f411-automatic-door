@@ -11,6 +11,9 @@ void gpio_init(void) {
 	*GPIOA_MODER |= 2U;
 	// set PA1 to INPUT (Echo)
 	*GPIOA_MODER &= ~(3U << 2);
+	// set pull down resistor for PA1
+	*GPIOA_PUPDR &= ~(3U << 2);
+	*GPIOA_PUPDR |= (2U << 2);
 	// set PA2 to OUTPUT (Buzzer)
 	*GPIOA_MODER &= ~(3U << 4);
 	*GPIOA_MODER |= (1U << 4);

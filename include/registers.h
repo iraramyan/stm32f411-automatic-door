@@ -5,6 +5,7 @@
 #define RCC_APB1ENR ((volatile unsigned int *)0x40023840)
 #define GPIOA_MODER ((volatile unsigned int *)0x40020000)
 #define GPIOA_ODR ((volatile unsigned int *)0x40020014)
+#define GPIOA_PUPDR ((volatile unsigned int *)0x4002000C)
 #define GPIOA_IDR ((volatile unsigned int *)0x40020010)
 #define GPIOA_AFRL ((volatile unsigned int *)0x40020020)
 #define TIM2_CR1 ((volatile unsigned int *)0x40000000)
