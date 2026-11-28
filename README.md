@@ -15,14 +15,11 @@ A bare-metal mini automatic door built on the STM32F411 (Black Pill). When an ul
 
 The construction is made from cardboard. A wire runs from the servo horn to the door: when the servo rotates to 180°, it pulls the wire and swings the door open.
 
-<img src="./assets/door-dim.webp" width="300">
-*The full door and frame.*
-
-<img src="./assets/back.png" width="300">
-*The servo and wire pulling the door open.*
-
-<img src="./assets/top.jpg" width="300">
-*A view from top*
+<p align="center">
+  <img src="./assets/door-dim.webp" width="300" alt="The full door and frame">
+  <img src="./assets/back.png" width="300" alt="The servo and wire pulling the door open">
+  <img src="./assets/top.jpg" width="300" alt="Sensor above the doorway">
+</p>
 
 ## Hardware
 
