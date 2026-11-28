@@ -2,6 +2,7 @@
 #include "timer.h"
 #include "gpio.h"
 #include <stdint.h>
+#define THRESHOLD_CM 12
 #define NO_ECHO 0xFFFFFFFF
 
 // measure distance in cm
@@ -42,7 +43,7 @@ int main(void) {
 
 	while (1) {
 		// wait until close object detected
-		while (measure_distance() >= 12) {}
+		while (measure_distance() >= THRESHOLD_CM) {}
 		beep();
 		beep();
 		beep();
@@ -50,7 +51,7 @@ int main(void) {
 		open_door();
 		delay_mus(4000000);
 		// wait until it's away again
-		while (measure_distance() < 12) {}
+		while (measure_distance() < THRESHOLD_CM) {}
 		delay_mus(400000);
 		close_door();
 	}
