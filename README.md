@@ -16,9 +16,9 @@ A bare-metal mini automatic door built on the STM32F411 (Black Pill). When an ul
 The construction is made from cardboard. A wire runs from the servo horn to the door: when the servo rotates to 180°, it pulls the wire and swings the door open.
 
 <p align="center">
-  <img src="./assets/door-dim.webp" width="300" alt="The full door and frame">
-  <img src="./assets/back.png" width="300" alt="The servo and wire pulling the door open">
-  <img src="./assets/top.jpg" width="300" alt="Sensor above the doorway">
+  <img src="./assets/door-dim.webp" width="260" alt="The full door and frame">
+  <img src="./assets/back.png" width="260" alt="The servo and wire pulling the door open">
+  <img src="./assets/top.jpg" width="260" alt="Sensor above the doorway">
 </p>
 
 ## Hardware
@@ -65,15 +65,18 @@ No HAL, no CubeIDE. Everything is written directly against the registers, using 
 Toolchain packages:
 
 - `arm-none-eabi-gcc`
-- `arm-none-eabi-gdb`
-- `openocd`
-- `stlink` (provides `st-flash`)
+- `arm-none-eabi-binutils`
+- `arm-none-eabi-newlib`
+- `stlink`
 
 ## Build and flash
 
+Connect the ST-Link V2 to the Black Pill (SWDIO, SWCLK, GND, 3.3V) then run:
+
 ```bash
-make          # build
-make flash    # flash to the board via ST-Link
+make          # build firmware.elf and firmware.bin
+make flash    # write firmware.bin to 0x08000000 with st-flash
+make clean    # remove build artifacts
 ```
 
 ## Configuration
